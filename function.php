@@ -33,6 +33,37 @@ public function display_data(){
     }
 
 }
+public function display_data_by_id($id){
+    $query ="SELECT * FROM books WHERE  id= $id";
+    $result = mysqli_query($this->conn, $query);
+    if($result){
+        return mysqli_fetch_assoc($result);
+    }
+    if(mysqli_query($this->conn,$query)){
+    $returndata = mysqli_query($this->conn,$query);
+    return $returndata;
+    $studentdata = mysqli_fetch_assoc($returndata);
+    return $studentdata;
+    }
+
+}
+public function update_data($data){
+    $std_name = $data['u_std_name'];
+    $std_wp =$data['u_std_wp'];
+    $idno=$data['std_id'];
+    $std_img = $_FILES['u_std_img']['name'];
+    $tmp_name =$_FILES['u_std_img']['tmp_name'];
+
+    $query = "UPDATE books SET book_name='$std_name', wp='$std_wp', book_img='$std_img' WHERE id=$idno";
+    if(mysqli_query($this->conn, $query)){
+        move_uploaded_file($tmp_name, 'upload/'.$std_img);
+        return"Information Updated Successfully";
+    }
+
+}
+
+
+
 }
 
 

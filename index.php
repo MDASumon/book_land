@@ -55,9 +55,9 @@
             <td><?php echo $row['book_name'];  ?></td>
             <td><img src="upload/<?php echo $row['book_img']; ?>" width="100"></td>
 
-            <td><a class="btn btn-success" href="#">Edit</a>
+            <td><a class="btn btn-success" href="edit.php? status=edit&&id=<?php echo $row['id'];  ?>">Edit</a>
             <a class="btn btn-warning" href="#">Delete</a></td>
-            <?php }?>
+            <?php } ?>
         </tr>
         
       </tbody>
