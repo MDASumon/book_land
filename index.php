@@ -56,7 +56,7 @@
             <td><img src="upload/<?php echo $row['book_img']; ?>" width="100"></td>
 
             <td><a class="btn btn-success" href="edit.php? status=edit&&id=<?php echo $row['id'];  ?>">Edit</a>
-            <a class="btn btn-warning" href="#">Delete</a></td>
+             <a class="btn btn-info text-white" href="details.php?id=<?php echo $row['id']; ?>">Details</a></td>
             <?php } ?>
         </tr>
         
